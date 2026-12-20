@@ -1,0 +1,16 @@
+[package]
+name = "win32"
+version = "0.1.0"
+edition = "2024"
+
+# Windows-only adapter crate. This crate compiles only on Windows; on other
+# hosts it is feature-gated off so the workspace still builds.
+[dependencies]
+pt_core = { path = "../pt-core" }
+
+# No Windows SDK crate is used: raw FFI declarations keep the dependency
+# surface minimal and the signatures stable across Windows SDK versions.
+[target.'cfg(windows)'.dependencies]
+
+[lib]
+path = "src/lib.rs"

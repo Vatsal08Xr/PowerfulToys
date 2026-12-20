@@ -1,0 +1,8 @@
+[workspace]
+members = ["crates/pt-core", "crates/win32"]
+resolver = "3"
+
+[profile.release]
+opt-level = 2
+lto = true
+codegen-units = 1
